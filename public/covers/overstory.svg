@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 660" role="img" aria-labelledby="title">
+  <title id="title">The Overstory cover</title>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop stop-color="#dbe7c8"/>
+      <stop offset="1" stop-color="#78906a"/>
+    </linearGradient>
+  </defs>
+  <rect width="480" height="660" fill="url(#bg)"/>
+  <g fill="none" stroke="#31533c" stroke-linecap="round">
+    <path d="M240 660V120m0 250-80-90m80 30 80-100m-80 250-110-80m110 20 100-70" stroke-width="12"/>
+    <path d="M240 220c-70-70-120-30-150-100m150 180c70-90 130-40 170-120M240 360c-60-50-110-20-150-90m150 150c70-70 120-30 160-100" stroke-width="5"/>
+  </g>
+  <g fill="#31533c">
+    <ellipse cx="92" cy="120" rx="58" ry="24" transform="rotate(-28 92 120)"/>
+    <ellipse cx="390" cy="100" rx="64" ry="26" transform="rotate(32 390 100)"/>
+    <ellipse cx="72" cy="276" rx="52" ry="22" transform="rotate(-18 72 276)"/>
+    <ellipse cx="402" cy="292" rx="58" ry="24" transform="rotate(22 402 292)"/>
+  </g>
+  <text x="46" y="74" fill="#31533c" font-family="Arial, sans-serif" font-size="19" letter-spacing="5">RICHARD POWERS</text>
+  <text x="46" y="500" fill="#173322" font-family="Georgia, serif" font-size="66" font-weight="700">The</text>
+  <text x="46" y="562" fill="#173322" font-family="Georgia, serif" font-size="66" font-weight="700">Overstory</text>
+  <text x="46" y="616" fill="#31533c" font-family="Arial, sans-serif" font-size="15" letter-spacing="3">A NOVEL</text>
+</svg>

@@ -1,0 +1,132 @@
+import type { MockDatabase } from "./types";
+
+export function createSeedDatabase(): MockDatabase {
+  return {
+    books: [
+      {
+        id: "book-left-hand",
+        slug: "the-left-hand-of-darkness",
+        title: "The Left Hand of Darkness",
+        author: "Ursula K. Le Guin",
+        description:
+          "An envoy to a world without fixed gender must rethink everything he knows about loyalty, politics, and friendship.",
+        genre: "Science Fiction",
+        publishedYear: 1969,
+        coverUrl: "/covers/left-hand.svg",
+        featured: true,
+      },
+      {
+        id: "book-dispossessed",
+        slug: "the-dispossessed",
+        title: "The Dispossessed",
+        author: "Ursula K. Le Guin",
+        description:
+          "A physicist leaves an anarchist moon for its wealthy sister planet, searching for a society worth building.",
+        genre: "Science Fiction",
+        publishedYear: 1974,
+        coverUrl: "/covers/dispossessed.svg",
+        featured: false,
+      },
+      {
+        id: "book-kindred",
+        slug: "kindred",
+        title: "Kindred",
+        author: "Octavia E. Butler",
+        description:
+          "A Black writer is pulled repeatedly into the antebellum South, where the past is dangerously present.",
+        genre: "Speculative Fiction",
+        publishedYear: 1979,
+        coverUrl: "/covers/kindred.svg",
+        featured: true,
+      },
+      {
+        id: "book-overstory",
+        slug: "the-overstory",
+        title: "The Overstory",
+        author: "Richard Powers",
+        description:
+          "Nine strangers are drawn into the hidden, interconnected lives of trees and the fight to protect them.",
+        genre: "Literary Fiction",
+        publishedYear: 2018,
+        coverUrl: "/covers/overstory.svg",
+        featured: false,
+      },
+      {
+        id: "book-braiding",
+        slug: "braiding-sweetgrass",
+        title: "Braiding Sweetgrass",
+        author: "Robin Wall Kimmerer",
+        description:
+          "Indigenous wisdom and botanical science meet in essays about reciprocity, attention, and the living world.",
+        genre: "Nonfiction",
+        publishedYear: 2013,
+        coverUrl: "/covers/braiding.svg",
+        featured: true,
+      },
+      {
+        id: "book-name-wind",
+        slug: "the-name-of-the-wind",
+        title: "The Name of the Wind",
+        author: "Patrick Rothfuss",
+        description:
+          "A legendary arcanist tells the story of his rise from wandering musician to student of magic.",
+        genre: "Fantasy",
+        publishedYear: 2007,
+        coverUrl: "/covers/name-wind.svg",
+        featured: false,
+      },
+    ],
+    reviews: [
+      {
+        id: "review-1",
+        bookId: "book-left-hand",
+        author: "Maya",
+        title: "A book that changes how you think",
+        body: "The political world-building is remarkable, but the emotional core is what stayed with me.",
+        rating: 5,
+        createdAt: "2026-11-02T10:00:00.000Z",
+        updatedAt: "2026-11-02T10:00:00.000Z",
+      },
+      {
+        id: "review-2",
+        bookId: "book-left-hand",
+        author: "Theo",
+        title: "Slow and rewarding",
+        body: "The opening takes patience, but the journey across the ice is unforgettable.",
+        rating: 4,
+        createdAt: "2026-11-18T14:30:00.000Z",
+        updatedAt: "2026-11-18T14:30:00.000Z",
+      },
+      {
+        id: "review-3",
+        bookId: "book-kindred",
+        author: "Jordan",
+        title: "Impossible to forget",
+        body: "Brutal, intimate, and essential. Butler makes history feel immediate without ever easing its weight.",
+        rating: 5,
+        createdAt: "2026-10-21T08:15:00.000Z",
+        updatedAt: "2026-10-21T08:15:00.000Z",
+      },
+      {
+        id: "review-4",
+        bookId: "book-braiding",
+        author: "Sam",
+        title: "A gentler way of paying attention",
+        body: "Each essay feels like an invitation to notice more and take less for granted.",
+        rating: 5,
+        createdAt: "2026-12-01T16:45:00.000Z",
+        updatedAt: "2026-12-01T16:45:00.000Z",
+      },
+      {
+        id: "review-5",
+        bookId: "book-overstory",
+        author: "Alex",
+        title: "Ambitious and moving",
+        body: "The structure took a little getting used to, but the final section lands beautifully.",
+        rating: 4,
+        createdAt: "2026-09-12T11:20:00.000Z",
+        updatedAt: "2026-09-12T11:20:00.000Z",
+      },
+    ],
+  };
+}

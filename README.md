@@ -1,31 +1,105 @@
-# Mock Service Worker Example
+# Shelf — Next.js 16 + MSW 3
 
-[Mock Service Worker](https://github.com/mswjs/msw) is an API mocking library for browser and Node. It provides seamless mocking by interception of actual requests on the network level using Service Worker API. This makes your application unaware of any mocking being at place.
+Demo moderna basada en el ejemplo oficial `with-msw` de Next.js. Combina un catálogo de libros, reseñas CRUD y un playground en vivo para controlar el comportamiento de la API mock.
 
-In this example we integrate Mock Service Worker with Next by following the next steps:
+## Stack
 
-1. Define a set of [request handlers](./mocks/handlers.js) shared between client and server.
-1. Setup a [Service Worker instance](./mocks/browser.js) that would intercept all runtime client-side requests via `setupWorker` function.
-1. Setup a ["server" instance](./mocks/server.js) to intercept any server/build time requests (e.g. the one happening in `getServerSideProps`) via `setupServer` function.
+- Node.js `26.14.0` y npm `11.16.0`
+- Next.js `16.5.3` con App Router
+- React `19.3.1` y TypeScript `7.1.2`
+- MSW `3.0.13` con `http`, `HttpResponse`, `setupWorker` y `setupServer`
+- Zod para validación de requests y configuración
+- Oxlint, Oxfmt, Vitest, Testing Library y Playwright
 
-Mocking is enabled using the `NEXT_PUBLIC_API_MOCKING` environment variable. By default, mocking is enabled for both development and production. This allows you to have working preview deployments before implementing an actual API. To disable MSW for a specific environment, change the environment variable value in the file corresponding to the environment from `enabled` to `disabled`.
+## Funcionalidades
 
-## Deploy your own
+- Catálogo con búsqueda por título, autor o descripción.
+- Filtros por género y rating mínimo, ordenación y favoritos persistentes.
+- Páginas de detalle con resumen y distribución de ratings.
+- Creación, edición y eliminación de reseñas.
+- Estados de carga, vacío, éxito y error.
+- Playground con latencia de 0–3000 ms, fallos HTTP 500/red, reinicio y registro de peticiones.
+- MSW activo tanto en el servidor para el bootstrap SSR como en el navegador mediante Service Worker.
+- Diseño responsive, accesible y con soporte para movimiento reducido.
 
-Deploy the example using [Vercel](https://vercel.com?utm_source=github&utm_medium=readme&utm_campaign=next-example):
-
-[![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/git/external?repository-url=https://github.com/vercel/next.js/tree/canary/examples/with-msw&project-name=with-msw&repository-name=with-msw)
-
-## How to use
-
-Execute [`create-next-app`](https://github.com/vercel/next.js/tree/canary/packages/create-next-app) with [npm](https://docs.npmjs.com/cli/init) or [Yarn](https://yarnpkg.com/lang/en/docs/cli/create/) to bootstrap the example:
+## Puesta en marcha
 
 ```bash
-npx create-next-app --example with-msw with-msw-app
-# or
-yarn create next-app --example with-msw with-msw-app
-# or
-pnpm create next-app -- --example with-msw with-msw-app
+nvm use
+npm ci
+npm run dev
 ```
 
-Deploy it to the cloud with [Vercel](https://vercel.com/new?utm_source=github&utm_medium=readme&utm_campaign=next-example) ([Documentation](https://nextjs.org/docs/deployment)).
+Abre `http://localhost:3000`.
+
+MSW está habilitado por defecto mediante:
+
+```bash
+NEXT_PUBLIC_ENABLE_MSW_MOCK=true
+```
+
+Si se desactiva o falla el arranque, la aplicación muestra una pantalla explicativa en lugar de usar datos locales silenciosamente.
+
+El archivo `public/mockServiceWorker.js` se genera automáticamente durante `npm install`. Para regenerarlo:
+
+```bash
+npx msw init public/ --save
+```
+
+## Scripts
+
+```bash
+npm run dev          # Servidor de desarrollo
+npm run build        # Build de producción
+npm run start        # Servidor de producción
+npm run typecheck    # next typegen + TypeScript
+npm run lint         # Oxlint
+npm run format       # Oxfmt en modo escritura
+npm run format:check # Comprobación de formato
+npm test             # Pruebas unitarias, integración y componentes
+npm run e2e          # Playwright contra next start
+npm run check        # Formato, lint, tipos y unitarias
+npm run audit        # Auditoría npm
+```
+
+## Arquitectura
+
+- `next.config.ts` incluye un alias de Turbopack hacia la exportación `msw/browser`, que MSW 3 marca como no disponible bajo la condición `node`.
+- `instrumentation.ts` registra MSW en Node para interceptar el fetch SSR de `https://mock.api/api/bootstrap`.
+
+- `src/app/msw-provider.tsx` inicia el Service Worker antes de habilitar mutaciones en el navegador.
+- `src/app/app-provider.tsx` mantiene el estado de la demo, las mutaciones, los favoritos y la configuración del playground.
+- `mocks/handlers.ts` contiene los endpoints compartidos entre navegador y servidor.
+- `mocks/db.ts` implementa la base de datos en memoria, filtros, ordenación y agregados de rating.
+- `mocks/runtime.ts` aplica latencia, fallos simulados y el registro limitado a 50 peticiones.
+- `mocks/validation.ts` define los contratos de validación con Zod.
+
+### API mock
+
+| Método    | Endpoint                   | Descripción                         |
+| --------- | -------------------------- | ----------------------------------- |
+| GET       | `/api/bootstrap`           | Estado inicial y configuración      |
+| GET       | `/api/books`               | Búsqueda, filtros y ordenación      |
+| GET       | `/api/books/:slug`         | Libro, reseñas y resumen de ratings |
+| POST      | `/api/books/:slug/reviews` | Crear reseña                        |
+| PATCH     | `/api/reviews/:id`         | Editar reseña                       |
+| DELETE    | `/api/reviews/:id`         | Eliminar reseña                     |
+| GET/PATCH | `/api/mocks/config`        | Consultar o cambiar comportamiento  |
+| GET       | `/api/mocks/requests`      | Registro de peticiones              |
+| POST      | `/api/mocks/reset`         | Restaurar seed, configuración y log |
+
+Los datos mock se reinician al recargar. Solo los favoritos se conservan en `localStorage`.
+
+## Pruebas
+
+La suite cubre:
+
+- Filtros, ordenación y relevancia.
+- Agregados de rating y validaciones.
+- Handlers MSW, CRUD y modos de fallo.
+- Componentes de catálogo, reseñas y playground.
+- Flujos E2E en Chromium, incluyendo mobile a 375 px.
+
+## Créditos
+
+Basado en el [ejemplo oficial with-msw de Next.js](https://github.com/vercel/next.js/tree/canary/examples/with-msw) y en la documentación de [MSW](https://mswjs.io/docs). Las portadas SVG son ilustraciones originales creadas para esta demo.

@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 660" role="img" aria-labelledby="title">
+  <title id="title">Kindred cover</title>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#2d1b18"/>
+      <stop offset="1" stop-color="#0d0908"/>
+    </linearGradient>
+    <radialGradient id="glow">
+      <stop stop-color="#e7a45d"/>
+      <stop offset="1" stop-color="#a33f26" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="480" height="660" fill="url(#bg)"/>
+  <circle cx="240" cy="300" r="210" fill="url(#glow)"/>
+  <path d="M0 520c90-70 160-40 240-100s150-30 240-100v340H0Z" fill="#3c2019"/>
+  <path d="M0 570c120-60 190 20 300-40s180-20 180-20v150H0Z" fill="#180e0c"/>
+  <text x="46" y="76" fill="#e7a45d" font-family="Arial, sans-serif" font-size="20" letter-spacing="5">OCTAVIA E. BUTLER</text>
+  <text x="46" y="360" fill="#fff3df" font-family="Georgia, serif" font-size="82" font-weight="700">Kindred</text>
+  <text x="46" y="616" fill="#d99b75" font-family="Arial, sans-serif" font-size="15" letter-spacing="3">THE PAST IS NEVER PAST</text>
+</svg>

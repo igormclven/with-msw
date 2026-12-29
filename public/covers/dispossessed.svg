@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 660" role="img" aria-labelledby="title">
+  <title id="title">The Dispossessed cover</title>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#d96b35"/>
+      <stop offset="1" stop-color="#7f2f1f"/>
+    </linearGradient>
+  </defs>
+  <rect width="480" height="660" fill="url(#bg)"/>
+  <circle cx="240" cy="285" r="142" fill="none" stroke="#f7d7a7" stroke-width="2"/>
+  <circle cx="240" cy="285" r="92" fill="#f7d7a7" opacity=".16"/>
+  <path d="M98 285h284M240 143v284" stroke="#f7d7a7" stroke-width="1" opacity=".6"/>
+  <path d="m240 143 92 142-92 142-92-142Z" fill="none" stroke="#f7d7a7" stroke-width="3"/>
+  <text x="46" y="74" fill="#ffe6c2" font-family="Arial, sans-serif" font-size="19" letter-spacing="4">URSULA K. LE GUIN</text>
+  <text x="46" y="492" fill="#fff5e6" font-family="Georgia, serif" font-size="62" font-weight="700">The</text>
+  <text x="46" y="554" fill="#fff5e6" font-family="Georgia, serif" font-size="62" font-weight="700">Dispossessed</text>
+  <text x="46" y="616" fill="#f7d7a7" font-family="Arial, sans-serif" font-size="15" letter-spacing="3">AMBIGUOUS UTOPIA · ANARCHY · SCIENCE</text>
+</svg>
